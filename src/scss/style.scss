@@ -1,0 +1,111 @@
+@use "@coreui/coreui/scss/coreui" as * with (
+  $enable-deprecation-messages: false,
+);
+@use "@coreui/chartjs/scss/coreui-chartjs";
+
+body {
+  background-color: var(--cui-tertiary-bg);
+  min-width: 320px;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  background: var(--cui-body-bg);
+  position: relative;
+  z-index: 1;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: .8rem;
+  background: var(--cui-primary);
+  color: white;
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dashboard-content {
+  max-width: 1440px;
+}
+
+.eyebrow {
+  color: var(--cui-primary);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.display-title {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+
+.metric-card {
+  border-top: 3px solid transparent !important;
+}
+
+.metric-card-temperature {
+  border-top-color: #e55353 !important;
+}
+
+.metric-card-humidity {
+  border-top-color: #3399ff !important;
+}
+
+.metric-value {
+  font-size: clamp(2.3rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.05em;
+}
+
+.metric-value span {
+  color: var(--cui-secondary-color);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.section-heading h2 {
+  font-weight: 650;
+}
+
+.chart-empty,
+.section-loading {
+  display: flex;
+  min-height: 260px;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  text-align: center;
+}
+
+.history-table {
+  min-width: 760px;
+}
+
+.history-table thead th {
+  color: var(--cui-secondary-color);
+  font-size: .75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dashboard-footer {
+  color: var(--cui-secondary-color);
+}
+
+@include color-mode(dark) {
+  body {
+    background-color: var(--cui-dark-bg-subtle);
+  }
+}
