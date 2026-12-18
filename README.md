@@ -53,4 +53,8 @@ El archivo `buildspec.yml` configura Node.js 20 en CodeBuild, ejecuta `npm ci`, 
 
 `VITE_API_BASE_URL` se incorpora al JavaScript durante la compilación, por lo que su valor de producción se configura en el entorno de CodeBuild (el buildspec usa `https://16.59.194.13` por defecto). Cambiar una propiedad de entorno solo en Elastic Beanstalk no cambia una compilación ya generada.
 
+## Despliegue continuo
+
+AWS CodeBuild compila el frontend y AWS CodePipeline lo despliega automáticamente en Elastic Beanstalk.
+
 Plantilla base: [CoreUI Free React Admin Template](https://github.com/coreui/coreui-free-react-admin-template), licenciada bajo MIT.
