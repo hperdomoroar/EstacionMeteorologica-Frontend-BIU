@@ -1,0 +1,31 @@
+version: 0.2
+
+env:
+  variables:
+    VITE_API_BASE_URL: 'https://16.59.194.13'
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - node --version
+      - npm --version
+      - npm ci
+  pre_build:
+    commands:
+      - npm run lint
+  build:
+    commands:
+      - npm run build
+      - test -f server.js
+      - test -f build/index.html
+
+artifacts:
+  base-directory: .
+  files:
+    - server.js
+    - package.json
+    - package-lock.json
+    - build/**/*
+  name: estacion-meteorologica-frontend.zip

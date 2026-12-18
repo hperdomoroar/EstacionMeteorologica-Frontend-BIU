@@ -40,4 +40,17 @@ El backend almacena `fecha_hora` en UTC sin zona horaria. Las fechas y horas se 
 npm run build
 ```
 
+## Ejecución en producción y AWS Elastic Beanstalk
+
+`npm start` ejecuta el servidor Express y sirve los estáticos generados en `build/`. Usa el puerto definido por `PORT` (con `3000` como valor local predeterminado):
+
+```sh
+npm run build
+PORT=8080 npm start
+```
+
+El archivo `buildspec.yml` configura Node.js 20 en CodeBuild, ejecuta `npm ci`, `npm run lint` y `npm run build`, y crea el artefacto ZIP con `server.js`, `package.json`, `package-lock.json` y `build/`. Publica ese artefacto como versión de aplicación en Elastic Beanstalk y usa la plataforma administrada **Node.js sobre Amazon Linux 2023**. Elastic Beanstalk instalará la dependencia de producción y arrancará con `npm start`, que escucha en `PORT`.
+
+`VITE_API_BASE_URL` se incorpora al JavaScript durante la compilación, por lo que su valor de producción se configura en el entorno de CodeBuild (el buildspec usa `https://16.59.194.13` por defecto). Cambiar una propiedad de entorno solo en Elastic Beanstalk no cambia una compilación ya generada.
+
 Plantilla base: [CoreUI Free React Admin Template](https://github.com/coreui/coreui-free-react-admin-template), licenciada bajo MIT.

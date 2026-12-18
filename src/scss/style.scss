@@ -1,10 +1,33 @@
-@use "@coreui/coreui/scss/coreui" as * with (
-  $enable-deprecation-messages: false,
+@use '@coreui/coreui/scss/coreui' as * with (
+  $primary: #008b9f,
+  $secondary: #084657,
+  $success: #008b9f,
+  $info: #aadce0,
+  $warning: #e9ad24,
+  $light: #eff6fa,
+  $dark: #084657,
+  $body-color: #084657,
+  $body-bg: #eff6fa,
+  $body-secondary-color: rgba(#084657, 0.72),
+  $card-bg: #ffffff,
+  $header-bg: #084657,
+  $header-color: #ffffff,
+  $footer-bg: #084657,
+  $footer-color: #ffffff,
+  $enable-deprecation-messages: false
 );
-@use "@coreui/chartjs/scss/coreui-chartjs";
+@use '@coreui/chartjs/scss/coreui-chartjs';
+
+:root {
+  --weather-petroleum: #084657;
+  --weather-turquoise: #008b9f;
+  --weather-turquoise-light: #aadce0;
+  --weather-background: #eff6fa;
+  --weather-temperature: #e9ad24;
+}
 
 body {
-  background-color: var(--cui-tertiary-bg);
+  background-color: var(--weather-background);
   min-width: 320px;
 }
 
@@ -13,9 +36,14 @@ body {
 }
 
 .dashboard-header {
-  background: var(--cui-body-bg);
+  background: var(--cui-header-bg);
+  color: var(--cui-header-color);
   position: relative;
   z-index: 1;
+}
+
+.dashboard-header .text-body-secondary {
+  color: rgba(255, 255, 255, 0.76) !important;
 }
 
 .brand-mark {
@@ -23,8 +51,8 @@ body {
   width: 2.75rem;
   height: 2.75rem;
   place-items: center;
-  border-radius: .8rem;
-  background: var(--cui-primary);
+  border-radius: 0.8rem;
+  background: var(--weather-turquoise);
   color: white;
   font-size: 2.1rem;
   font-weight: 600;
@@ -37,15 +65,15 @@ body {
 
 .eyebrow {
   color: var(--cui-primary);
-  font-size: .72rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
 }
 
 .display-title {
   font-size: clamp(1.8rem, 3vw, 2.5rem);
   font-weight: 700;
-  letter-spacing: -.04em;
+  letter-spacing: -0.04em;
 }
 
 .metric-card {
@@ -53,18 +81,18 @@ body {
 }
 
 .metric-card-temperature {
-  border-top-color: #e55353 !important;
+  border-top-color: var(--weather-temperature) !important;
 }
 
 .metric-card-humidity {
-  border-top-color: #3399ff !important;
+  border-top-color: var(--weather-turquoise) !important;
 }
 
 .metric-value {
   font-size: clamp(2.3rem, 4vw, 3.25rem);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -.05em;
+  letter-spacing: -0.05em;
 }
 
 .metric-value span {
@@ -84,8 +112,13 @@ body {
   min-height: 260px;
   align-items: center;
   justify-content: center;
-  gap: .6rem;
+  gap: 0.6rem;
   text-align: center;
+}
+
+.chart-empty,
+.section-loading {
+  color: var(--weather-petroleum);
 }
 
 .history-table {
@@ -94,14 +127,18 @@ body {
 
 .history-table thead th {
   color: var(--cui-secondary-color);
-  font-size: .75rem;
+  font-size: 0.75rem;
   font-weight: 650;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .dashboard-footer {
-  color: var(--cui-secondary-color);
+  margin-top: 1.5rem;
+  padding: 1rem !important;
+  border-radius: var(--cui-border-radius);
+  background: var(--cui-footer-bg);
+  color: var(--cui-footer-color) !important;
 }
 
 @include color-mode(dark) {

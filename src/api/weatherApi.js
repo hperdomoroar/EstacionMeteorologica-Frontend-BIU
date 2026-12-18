@@ -1,9 +1,13 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://16.59.194.13').replace(/\/$/, '')
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://16.59.194.13').replace(
+  /\/$/,
+  '',
+)
 const PAGE_SIZE = 200
 
 function apiError(response, payload) {
   const detail = payload && typeof payload === 'object' ? payload.detail : null
-  const message = typeof detail === 'string' ? detail : `La API respondió con estado ${response.status}.`
+  const message =
+    typeof detail === 'string' ? detail : `La API respondió con estado ${response.status}.`
   const error = new Error(message)
   error.status = response.status
   return error
@@ -18,7 +22,9 @@ async function getJson(path, params) {
       headers: { Accept: 'application/json' },
     })
   } catch {
-    throw new Error('No fue posible conectar con la API. Verifica la red y la configuración CORS del servidor.')
+    throw new Error(
+      'No fue posible conectar con la API. Verifica la red y la configuración CORS del servidor.',
+    )
   }
 
   let payload
@@ -53,7 +59,8 @@ export async function fetchReadings(sensorId, from = '', to = '') {
       limite: String(PAGE_SIZE),
       desplazamiento: String(offset),
     })
-    if (!Array.isArray(page)) throw new Error('La API devolvió un formato inesperado para el historial.')
+    if (!Array.isArray(page))
+      throw new Error('La API devolvió un formato inesperado para el historial.')
     readings.push(...page)
     if (page.length < PAGE_SIZE) break
     offset += page.length
@@ -64,6 +71,7 @@ export async function fetchReadings(sensorId, from = '', to = '') {
 
 export async function fetchDailyAverages(sensorId) {
   const averages = await getJson('/api/lecturas/promedios', { sensor_id: sensorId })
-  if (!Array.isArray(averages)) throw new Error('La API devolvió un formato inesperado para los promedios diarios.')
+  if (!Array.isArray(averages))
+    throw new Error('La API devolvió un formato inesperado para los promedios diarios.')
   return averages
 }
